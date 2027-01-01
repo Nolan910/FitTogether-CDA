@@ -1,3 +1,4 @@
+const os = require('os');
 const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
@@ -5,7 +6,10 @@ const User = require('../models/users');
 const PartnerRequest = require('../models/partner_request');
 
 const connectTestDb = async () => {
-  await mongoose.connect(process.env.MONGO_TEST_URI, { dbName: `test-${process.pid}-${Date.now()}` });
+  await mongoose.connect(process.env.MONGO_TEST_URI, {
+    dbName: `test-${process.pid}-${Date.now()}`,
+    runtimeAdapters: { os },
+  });
 };
 
 const clearTestDb = async () => {

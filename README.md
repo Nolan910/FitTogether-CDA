@@ -126,6 +126,23 @@ L'API est hébergée sur Render et la base sur MongoDB Atlas
 
 Possibilité de revenir à une version précédente avec Render
 
+## Projet en pause
+
+Le projet est terminé et mis en pause : l'API est suspendue sur Render et la base peut être en pause sur MongoDB Atlas. Le site reste en ligne sur Vercel, mais il ne fonctionne pas tant que l'API est arrêtée.
+
+### Relancer pour une démonstration
+
+1. **MongoDB Atlas** : ouvrir le cluster et cliquer sur *Resume* s'il est en pause, puis attendre quelques minutes
+2. **Render** : ouvrir le service et cliquer sur *Resume*
+3. Ouvrir `https://fittogether-back.onrender.com/health` : la réponse doit contenir `"database":"up"`
+4. Ouvrir `https://fit-together-lake.vercel.app` et se connecter
+
+Si le cluster Atlas n'est plus récupérable : en créer un nouveau, mettre à jour `MONGO_URL` sur Render et dans `.env`, puis restaurer la sauvegarde locale de la base (conservée hors du dépôt, car elle contient des données personnelles).
+
+### Remettre en pause
+
+Render : *Settings* puis *Suspend*. Atlas met lui-même le cluster gratuit en pause après une période d'inactivité.
+
 ## Veille
 
 - **Dépendances** : `npm audit` bloque la CI en cas de faille critique ; Dependabot propose les mises à jour chaque semaine
